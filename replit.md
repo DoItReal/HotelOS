@@ -69,11 +69,13 @@ The system uses PostgreSQL with the following main entities:
 - **Type Safety**: Full TypeScript coverage across frontend, backend, and shared schemas
 
 ### Kiosk App Architecture
-- **Standalone Deployment**: Self-contained HTML file with embedded CSS and JavaScript
+- **Web-based Kiosk**: Self-contained HTML application for quick deployment and testing
+- **Native Android App**: Secure Kotlin-based application with device admin controls and enterprise features
+- **Native iOS App**: SwiftUI-based iPad application with Guided Access integration
 - **Touch-Optimized Design**: Large buttons, simplified navigation, and mobile-first responsive design
-- **Offline Capability**: Works without internet connection after initial load
-- **API Integration**: Connects to main hotel system APIs for real-time data and service requests
-- **Security Features**: Prevents right-click, text selection, and external navigation for kiosk environments
+- **Offline Capability**: Core functionality works without internet connection
+- **Enterprise Security**: Device management, kiosk mode lockdown, and secure API communication
+- **Real-time Integration**: Connects to hotel management system for service requests and guest feedback
 
 ### UI Framework
 - **Radix UI**: Headless UI components for accessibility and customization
