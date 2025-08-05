@@ -82,6 +82,13 @@ export default function NavigationHeader({ currentView, onViewChange }: Navigati
               >
                 Kiosk Interface
               </Button>
+              <Button
+                variant={currentView === 'pms' ? 'default' : 'ghost'}
+                onClick={() => onViewChange('pms')}
+                className={currentView === 'pms' ? 'bg-hotel-blue text-white' : 'hotel-charcoal hover:bg-gray-100'}
+              >
+                PMS Integration
+              </Button>
             </div>
           </div>
           <div className="flex items-center space-x-4">

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a comprehensive hotel management system built with React, Express, and PostgreSQL. The application provides multiple interfaces for different user types: guest portal, staff dashboard, device management, and a dedicated kiosk interface for tablets/TVs. It features real-time service requests, weather integration, event management, surveys, notifications, and room service ordering capabilities.
+This is a comprehensive hotel management system built with React, Express, and PostgreSQL. The application provides multiple interfaces for different user types: guest portal, staff dashboard, device management, and a dedicated kiosk interface for tablets/TVs. It features real-time service requests, weather integration, event management, surveys, notifications, room service ordering capabilities, and comprehensive PMS (Property Management System) integration for connecting with existing hotel systems.
 
 ## User Preferences
 
@@ -60,6 +60,7 @@ The system uses PostgreSQL with the following main entities:
 ### Third-party Services
 - **OpenWeather API**: Real-time weather data integration for guest information displays
 - **Local Events API**: External events data integration (currently mocked, ready for real API)
+- **PMS Integration**: Comprehensive Property Management System integration with guest synchronization, room status management, billing integration, and reservation handling
 
 ### Database
 - **Neon Database**: Serverless PostgreSQL database with connection pooling

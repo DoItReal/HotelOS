@@ -6,6 +6,7 @@ import {
   insertGuestSchema, insertDeviceSchema, insertServiceRequestSchema, 
   insertSurveySchema, insertNotificationSchema, insertRoomServiceOrderSchema 
 } from "@shared/schema";
+import { pmsService } from "./pms-integration";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -375,6 +376,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertRoomServiceOrderSchema.parse(req.body);
       const order = await storage.createRoomServiceOrder(validatedData);
+      
+      // Auto-post charges to PMS for room service orders
+      try {
+        const guest = await storage.getGuest(validatedData.guestId);
+        if (guest?.roomNumber) {
+          const totalAmount = calculateOrderTotal(validatedData.items);
+          await pmsService.postChargeToGuest({
+            guestId: validatedData.guestId,
+            roomNumber: guest.roomNumber,
+            amount: totalAmount,
+            currency: 'USD',
+            description: `Room Service Order - ${validatedData.items.length} items`,
+            category: 'food_beverage'
+          });
+        }
+      } catch (error) {
+        console.error('Failed to post room service charge to PMS:', error);
+        // Continue anyway - order is still created
+      }
+      
       res.status(201).json(order);
     } catch (error) {
       res.status(400).json({ message: "Invalid room service order data" });
@@ -394,9 +415,118 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // PMS Integration endpoints
+  
+  // Sync guest from PMS by reservation number
+  app.post('/api/pms/sync-guest/:reservationNumber', async (req, res) => {
+    try {
+      const { reservationNumber } = req.params;
+      const pmsGuest = await pmsService.syncGuestFromPMS(reservationNumber);
+      
+      if (!pmsGuest) {
+        return res.status(404).json({ message: "Guest not found in PMS" });
+      }
+      
+      await pmsService.createOrUpdateGuestFromPMS(pmsGuest);
+      res.json({ message: "Guest synced successfully", guest: pmsGuest });
+    } catch (error) {
+      console.error("PMS sync error:", error);
+      res.status(500).json({ message: "Failed to sync guest from PMS" });
+    }
+  });
+
+  // Get room status from PMS
+  app.get('/api/pms/rooms/status', async (req, res) => {
+    try {
+      const rooms = await pmsService.syncRoomStatus();
+      res.json(rooms);
+    } catch (error) {
+      console.error("Room status sync error:", error);
+      res.status(500).json({ message: "Failed to sync room status" });
+    }
+  });
+
+  // Update room status in PMS
+  app.put('/api/pms/rooms/:roomNumber/status', async (req, res) => {
+    try {
+      const { roomNumber } = req.params;
+      const { status, notes } = req.body;
+      
+      const success = await pmsService.updateRoomStatus(roomNumber, status, notes);
+      
+      if (success) {
+        res.json({ message: "Room status updated successfully" });
+      } else {
+        res.status(500).json({ message: "Failed to update room status" });
+      }
+    } catch (error) {
+      console.error("Room status update error:", error);
+      res.status(500).json({ message: "Failed to update room status" });
+    }
+  });
+
+  // Post charge to guest room
+  app.post('/api/pms/charges', async (req, res) => {
+    try {
+      const charge = req.body;
+      const success = await pmsService.postChargeToGuest(charge);
+      
+      if (success) {
+        res.json({ message: "Charge posted successfully" });
+      } else {
+        res.status(500).json({ message: "Failed to post charge" });
+      }
+    } catch (error) {
+      console.error("Charge posting error:", error);
+      res.status(500).json({ message: "Failed to post charge" });
+    }
+  });
+
+  // Get active reservations
+  app.get('/api/pms/reservations/active', async (req, res) => {
+    try {
+      const reservations = await pmsService.getActiveReservations();
+      res.json(reservations);
+    } catch (error) {
+      console.error("Reservations sync error:", error);
+      res.status(500).json({ message: "Failed to sync reservations" });
+    }
+  });
+
+  // PMS Integration status and health check
+  app.get('/api/pms/health', async (req, res) => {
+    try {
+      // Test PMS connectivity
+      await Promise.race([
+        pmsService.syncRoomStatus(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 5000))
+      ]);
+      
+      res.json({ 
+        status: 'connected',
+        timestamp: new Date().toISOString(),
+        message: 'PMS integration is healthy'
+      });
+    } catch (error: any) {
+      res.json({ 
+        status: 'disconnected',
+        timestamp: new Date().toISOString(),
+        message: 'PMS integration is using fallback data',
+        error: error.message
+      });
+    }
+  });
+
   // Serve standalone kiosk app
   app.use('/kiosk-app', express.static('kiosk-app'));
 
   const httpServer = createServer(app);
   return httpServer;
+}
+
+// Helper function to calculate order total
+function calculateOrderTotal(items: any[]): number {
+  return items.reduce((total, item) => {
+    return total + (item.price * item.quantity);
+  }, 0);
 }

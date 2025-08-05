@@ -20,6 +20,13 @@ export const guests = pgTable("guests", {
   checkInDate: timestamp("check_in_date").notNull(),
   checkOutDate: timestamp("check_out_date").notNull(),
   status: text("status").notNull().default("checked_in"), // checked_in, checked_out
+  // PMS Integration fields
+  pmsGuestId: text("pms_guest_id"),
+  reservationNumber: text("reservation_number"),
+  email: text("email"),
+  phone: text("phone"),
+  loyaltyTier: text("loyalty_tier"), // bronze, silver, gold, platinum
+  preferences: text("preferences"), // JSON string for guest preferences
 });
 
 export const devices = pgTable("devices", {
