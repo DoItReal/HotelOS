@@ -38,6 +38,8 @@ The system uses PostgreSQL with the following main entities:
 
 ### Application Interfaces
 - **Guest Portal**: Full-featured web interface for hotel guests with weather, events, and services
+- **Guest Web App**: Dedicated web application for guests to use on personal devices with registration and personalized experience
+- **Mobile Guest App**: React Native cross-platform application for iOS and Android devices
 - **Staff Dashboard**: Administrative interface for managing service requests, devices, and guest communications
 - **Device Management**: System for registering and monitoring IoT devices throughout the hotel
 - **Kiosk Interface**: Simplified, touch-friendly interface integrated into the main application
@@ -68,14 +70,17 @@ The system uses PostgreSQL with the following main entities:
 - **Build System**: Vite for frontend bundling, esbuild for backend compilation
 - **Type Safety**: Full TypeScript coverage across frontend, backend, and shared schemas
 
-### Kiosk App Architecture
+### Multi-Device Architecture
 - **Web-based Kiosk**: Self-contained HTML application for quick deployment and testing
 - **Native Android App**: Secure Kotlin-based application with device admin controls and enterprise features
 - **Native iOS App**: SwiftUI-based iPad application with Guided Access integration
+- **Mobile Guest App**: React Native cross-platform application for guest personal devices
+- **Guest Web App**: Responsive web application optimized for personal device usage
 - **Touch-Optimized Design**: Large buttons, simplified navigation, and mobile-first responsive design
 - **Offline Capability**: Core functionality works without internet connection
 - **Enterprise Security**: Device management, kiosk mode lockdown, and secure API communication
 - **Real-time Integration**: Connects to hotel management system for service requests and guest feedback
+- **Personal Device Support**: Guest registration, personalized experience, and secure local storage
 
 ### UI Framework
 - **Radix UI**: Headless UI components for accessibility and customization

@@ -55,6 +55,13 @@ export default function NavigationHeader({ currentView, onViewChange }: Navigati
                 Guest Portal
               </Button>
               <Button
+                variant={currentView === 'guest-web' ? 'default' : 'ghost'}
+                onClick={() => onViewChange('guest-web')}
+                className={currentView === 'guest-web' ? 'bg-hotel-blue text-white' : 'hotel-charcoal hover:bg-gray-100'}
+              >
+                Guest Web App
+              </Button>
+              <Button
                 variant={currentView === 'staff' ? 'default' : 'ghost'}
                 onClick={() => onViewChange('staff')}
                 className={currentView === 'staff' ? 'bg-hotel-blue text-white' : 'hotel-charcoal hover:bg-gray-100'}

@@ -10,6 +10,7 @@ import GuestPortal from "@/pages/guest-portal";
 import StaffDashboard from "@/pages/staff-dashboard";
 import DeviceManagement from "@/pages/device-management";
 import { KioskInterface } from "@/pages/kiosk-interface";
+import GuestWebApp from "@/pages/guest-web-app";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -44,6 +45,9 @@ function Router() {
         )}
         {currentView === 'kiosk' && (
           <KioskInterface />
+        )}
+        {currentView === 'guest-web' && (
+          <GuestWebApp />
         )}
       </main>
 
