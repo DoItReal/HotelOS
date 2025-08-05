@@ -9,6 +9,7 @@ import NotificationToast from "@/components/notification-toast";
 import GuestPortal from "@/pages/guest-portal";
 import StaffDashboard from "@/pages/staff-dashboard";
 import DeviceManagement from "@/pages/device-management";
+import { KioskInterface } from "@/pages/kiosk-interface";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -40,6 +41,9 @@ function Router() {
         )}
         {currentView === 'device' && (
           <DeviceManagement onNotification={handleNotification} />
+        )}
+        {currentView === 'kiosk' && (
+          <KioskInterface />
         )}
       </main>
 

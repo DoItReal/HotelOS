@@ -68,6 +68,13 @@ export default function NavigationHeader({ currentView, onViewChange }: Navigati
               >
                 Device Management
               </Button>
+              <Button
+                variant={currentView === 'kiosk' ? 'default' : 'ghost'}
+                onClick={() => onViewChange('kiosk')}
+                className={currentView === 'kiosk' ? 'bg-hotel-blue text-white' : 'hotel-charcoal hover:bg-gray-100'}
+              >
+                Kiosk Interface
+              </Button>
             </div>
           </div>
           <div className="flex items-center space-x-4">

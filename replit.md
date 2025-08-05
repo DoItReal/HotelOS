@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a comprehensive hotel management system built with React, Express, and PostgreSQL. The application provides multiple interfaces for different user types: guest portal, staff dashboard, and device management. It features real-time service requests, weather integration, event management, surveys, notifications, and room service ordering capabilities.
+This is a comprehensive hotel management system built with React, Express, and PostgreSQL. The application provides multiple interfaces for different user types: guest portal, staff dashboard, device management, and a dedicated kiosk interface for tablets/TVs. It features real-time service requests, weather integration, event management, surveys, notifications, and room service ordering capabilities.
 
 ## User Preferences
 
@@ -35,6 +35,12 @@ The system uses PostgreSQL with the following main entities:
 - **Surveys**: Guest feedback collection with ratings and comments
 - **Notifications**: System-wide messaging for staff and guest communication
 - **Room Service Orders**: Food and beverage ordering with item tracking and delivery status
+
+### Application Interfaces
+- **Guest Portal**: Full-featured web interface for hotel guests with weather, events, and services
+- **Staff Dashboard**: Administrative interface for managing service requests, devices, and guest communications
+- **Device Management**: System for registering and monitoring IoT devices throughout the hotel
+- **Kiosk Interface**: Simplified, touch-friendly interface designed for tablet and TV devices in hotel rooms and common areas
 
 ### Authentication & Authorization
 - **Role-based Access Control**: Three user roles (guest, staff, manager) with different permissions
