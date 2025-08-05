@@ -40,7 +40,8 @@ The system uses PostgreSQL with the following main entities:
 - **Guest Portal**: Full-featured web interface for hotel guests with weather, events, and services
 - **Staff Dashboard**: Administrative interface for managing service requests, devices, and guest communications
 - **Device Management**: System for registering and monitoring IoT devices throughout the hotel
-- **Kiosk Interface**: Simplified, touch-friendly interface designed for tablet and TV devices in hotel rooms and common areas
+- **Kiosk Interface**: Simplified, touch-friendly interface integrated into the main application
+- **Standalone Kiosk App**: Independent HTML/CSS/JS application specifically designed for deployment to tablet and TV devices in hotel rooms and common areas
 
 ### Authentication & Authorization
 - **Role-based Access Control**: Three user roles (guest, staff, manager) with different permissions
@@ -66,6 +67,13 @@ The system uses PostgreSQL with the following main entities:
 - **Replit Integration**: Development environment optimization with error overlays and debugging tools
 - **Build System**: Vite for frontend bundling, esbuild for backend compilation
 - **Type Safety**: Full TypeScript coverage across frontend, backend, and shared schemas
+
+### Kiosk App Architecture
+- **Standalone Deployment**: Self-contained HTML file with embedded CSS and JavaScript
+- **Touch-Optimized Design**: Large buttons, simplified navigation, and mobile-first responsive design
+- **Offline Capability**: Works without internet connection after initial load
+- **API Integration**: Connects to main hotel system APIs for real-time data and service requests
+- **Security Features**: Prevents right-click, text selection, and external navigation for kiosk environments
 
 ### UI Framework
 - **Radix UI**: Headless UI components for accessibility and customization
